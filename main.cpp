@@ -91,7 +91,7 @@ long long calculeaza(const string& s){
 
 int main(){
     RenderWindow window(VideoMode({600, 800}), "Calculator");
-    Font font("ARIAL.TTF");
+    Font font("LiberationSans-Regular.ttf");
     string afisaj = "";
     while(window.isOpen()){
         while(const optional event = window.pollEvent()){
