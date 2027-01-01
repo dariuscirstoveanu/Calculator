@@ -7,8 +7,9 @@
       "command": "g++",
       "args": [
         "-std=c++17",
-        "main.cpp",
-        "-o", "main.exe",
+        "src/main.cpp",
+        "resources/icon.res",
+        "-o", "build/main.exe",
         "-DSFML_STATIC",
         "-IC:/Users/muscl/Documents/libraries/SFML-3.1.0/include",
         "-LC:/Users/muscl/Documents/libraries/SFML-3.1.0/lib",
@@ -20,6 +21,7 @@
         "-lopengl32",
         "-lgdi32",
         "-lwinmm",
+        "-ldwmapi",
         "-static",
         "-mwindows"
       ],

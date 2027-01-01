@@ -1,5 +1,7 @@
 #include <SFML/Graphics.hpp>
 #include <string>
+#include <windows.h>
+#include <dwmapi.h>
 using namespace std;
 using namespace sf;
 
@@ -91,8 +93,15 @@ long long calculeaza(const string& s){
 
 int main(){
     RenderWindow window(VideoMode({600, 800}), "Calculator");
-    Font font("LiberationSans-Regular.ttf");
+    HWND hwnd = window.getNativeHandle();
+    BOOL dark = TRUE;
+    DwmSetWindowAttribute(hwnd, 20, &dark, sizeof(dark));
+    COLORREF gri = RGB(32, 32, 32);
+    DwmSetWindowAttribute(hwnd, 35, &gri, sizeof(gri));
+    Font font("assets/LiberationSans-Regular.ttf");
+    Image icon("assets/icon.png");
     string afisaj = "";
+    window.setIcon(icon.getSize(), icon.getPixelsPtr());
     while(window.isOpen()){
         while(const optional event = window.pollEvent()){
             if(event->is<Event::Closed>())
